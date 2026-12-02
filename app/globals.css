@@ -1,0 +1,105 @@
+@import "tailwindcss";
+
+/*
+  Look: a night-time festival poster. Deep pine background, pale green paper
+  text, one bright fern green for actions and twins. Headlines and shared
+  artists are set in a condensed poster face like a festival lineup.
+  The fern is deliberately not the streaming app's brand green.
+*/
+@theme {
+  --color-ink: #08140d;     /* page background */
+  --color-panel: #0f2418;   /* surfaces */
+  --color-line: #1f4430;    /* borders */
+  --color-muted: #93b5a0;   /* secondary text */
+  --color-text: #eaf5ec;    /* primary text */
+  --color-fern: #63e6a0;    /* actions, twins */
+  --color-alert: #f6a58e;   /* errors, badges */
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-poster: "Big Shoulders Display", "Arial Narrow", sans-serif;
+}
+
+html,
+body {
+  background: var(--color-ink);
+  color: var(--color-text);
+}
+
+body {
+  min-height: 100dvh;
+  font-feature-settings: "ss01";
+}
+
+::selection {
+  background: var(--color-fern);
+  color: var(--color-ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-fern);
+  outline-offset: 2px;
+}
+
+@utility poster {
+  font-family: var(--font-poster);
+  font-weight: 800;
+  text-transform: uppercase;
+  line-height: 0.9;
+  letter-spacing: 0.005em;
+}
+
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-40;
+}
+@utility btn-primary {
+  @apply btn bg-fern text-ink hover:bg-text;
+}
+@utility btn-ghost {
+  @apply btn border border-line text-text hover:border-fern;
+}
+@utility input {
+  @apply w-full rounded-md border border-line bg-ink px-3 py-2.5 text-[15px] text-text placeholder:text-muted/70 focus:border-fern focus:outline-none;
+}
+@utility label {
+  @apply mb-1.5 block text-sm font-medium text-muted;
+}
+@utility panel {
+  @apply rounded-md border border-line bg-panel p-5;
+}
+@utility chip {
+  @apply inline-flex items-center rounded-full border border-line px-2.5 py-0.5 text-xs text-muted;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+
+/* Twin cards are printed on fern instead of pine; flip everything inside. */
+.twin-card {
+  background: var(--color-fern);
+  color: var(--color-ink);
+  border-color: var(--color-fern);
+}
+.twin-card .text-muted,
+.twin-card .label {
+  color: rgb(8 20 13 / 0.72);
+}
+.twin-card .btn-primary {
+  background: var(--color-ink);
+  color: var(--color-fern);
+}
+.twin-card .btn-primary:hover {
+  background: var(--color-panel);
+}
+.twin-card .btn-ghost {
+  border-color: rgb(8 20 13 / 0.35);
+  color: var(--color-ink);
+}
+.twin-card .chip {
+  border-color: rgb(8 20 13 / 0.35);
+  color: var(--color-ink);
+}
+.twin-card :focus-visible {
+  outline-color: var(--color-ink);
+}
